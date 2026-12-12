@@ -17,7 +17,7 @@ return [
             //App\Filament\Resources\UserResource::class,
         ],
         'cluster' => null,
-        'navigation_group' =>'Settings',
+        'navigation_group' => null, // null = translated package default (filament-logger::filament-logger.nav.group)
     ],
 
     'access' => [

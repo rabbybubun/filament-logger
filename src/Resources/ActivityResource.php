@@ -325,7 +325,11 @@ class ActivityResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return __(config('filament-logger.resources.navigation_group','Settings'));
+        $group = config('filament-logger.resources.navigation_group');
+
+        // A null group uses the package translation, so multilingual panels
+        // can translate it; a configured group is used (and translated) as-is.
+        return $group ? __($group) : __('filament-logger::filament-logger.nav.group');
     }
 
     public static function getNavigationLabel(): string
